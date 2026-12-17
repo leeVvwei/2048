@@ -9,15 +9,17 @@ $tile-border-radius: 3px;
 
 $mobile-threshold: $field-width + 20px;
 
-$text-color: #776E65;
-$bright-text-color: #f9f6f2;
+$text-color: #5B3A29;
+$bright-text-color: #FFFAF3;
+$accent-color: #A94E2C;
+$page-background: #FFF3E6;
 
-$tile-color: #eee4da;
-$tile-gold-color: #edc22e;
-$tile-gold-glow-color: lighten($tile-gold-color, 15%);
+$tile-color: #FFE4CC;
+$tile-gold-color: #D47A2E;
+$tile-gold-glow-color: lighten($tile-gold-color, 25%);
 
 $game-container-margin-top: 40px;
-$game-container-background: #bbada0;
+$game-container-background: #B76B4F;
 
 $transition-speed: 100ms;
 
@@ -25,14 +27,16 @@ html, body {
   margin: 0;
   padding: 0;
 
-  background: #faf8ef;
+  background: $page-background;
   color: $text-color;
-  font-family: "Clear Sans", "Helvetica Neue", Arial, sans-serif;
+  font-family: "Clear Sans", "Microsoft YaHei", "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif;
   font-size: 18px;
 }
 
 body {
   margin: 80px 0;
+  background: radial-gradient(circle at top, #FFFAF4 0%, #FFECD7 58%, #FFDDC0 100%);
+  background-attachment: fixed;
 }
 
 .heading {
@@ -42,6 +46,8 @@ body {
 h1.title {
   font-size: 80px;
   font-weight: bold;
+  color: darken($accent-color, 6%);
+  text-shadow: 0 2px 0 rgba(255, 255, 255, .55);
   margin: 0;
   display: block;
   float: left;
@@ -95,7 +101,6 @@ h1.title {
   .score-addition {
     position: absolute;
     right: 30px;
-    color: red;
     font-size: $height;
     line-height: $height;
     font-weight: bold;
@@ -107,11 +112,11 @@ h1.title {
 }
 
 .score-container:after {
-  content: "Score";
+  content: "得分";
 }
 
 .best-container:after {
-  content: "Best";
+  content: "最高分";
 }
 
 p {
@@ -121,15 +126,19 @@ p {
 }
 
 a {
-  color: $text-color;
+  color: $accent-color;
   font-weight: bold;
   text-decoration: underline;
   cursor: pointer;
+
+  &:hover {
+    color: darken($accent-color, 12%);
+  }
 }
 
 strong {
   &.important {
-    text-transform: uppercase;
+    color: $accent-color;
   }
 }
 
@@ -158,11 +167,12 @@ hr {
 // Styles for buttons
 @mixin button {
   display: inline-block;
-  background: darken($game-container-background, 20%);
+  background: $accent-color;
   border-radius: 3px;
   padding: 0 20px;
   text-decoration: none;
   color: $bright-text-color;
+  box-shadow: 0 3px 0 darken($accent-color, 18%);
   height: 40px;
   line-height: 42px;
 }
@@ -186,6 +196,7 @@ hr {
     touch-action: none;
 
     background: $game-container-background;
+    box-shadow: 0 10px 30px rgba(130, 68, 40, .18);
     border-radius: $tile-border-radius * 2;
     width: $field-width;
     height: $field-width;
@@ -338,15 +349,15 @@ hr {
   // Colors for all 11 states, false = no special color
   $special-colors: false false, // 2
                    false false, // 4
-                   #f78e48 true, // 8
-                   #fc5e2e true, // 16
-                   #ff3333 true, // 32
-                   #ff0000 true, // 64
-                   false true, // 128
-                   false true, // 256
-                   false true, // 512
-                   false true, // 1024
-                   false true; // 2048
+                   #F7B179 false, // 8
+                   #EE8D59 false, // 16
+                   #E76D47 true, // 32
+                   #D64F34 true, // 64
+                   #E8B345 false, // 128
+                   #DF9537 false, // 256
+                   #D47A2E true, // 512
+                   #C96127 true, // 1024
+                   #B34021 true; // 2048
 
   // Build tile colors
   @while $exponent <= $limit {
@@ -363,7 +374,7 @@ hr {
       $bright-color: nth($nth-color, 2);
 
       @if $special-background {
-        $mixed-background: mix($special-background, $mixed-background, 55%);
+        $mixed-background: $special-background;
       }
 
       @if $bright-color {
@@ -404,7 +415,7 @@ hr {
   // Super tiles (above 2048)
   &.tile-super .tile-inner {
     color: $bright-text-color;
-    background: mix(#333, $tile-gold-color, 95%);
+    background: #6E3929;
 
     font-size: 30px;
 
